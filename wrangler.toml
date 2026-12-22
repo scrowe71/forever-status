@@ -1,0 +1,25 @@
+name = "forever-status"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Served at your own subdomain (crankyape.space must be a zone in your Cloudflare account).
+routes = [
+  { pattern = "wfserverstatus.crankyape.space", custom_domain = true }
+]
+
+# Check every 2 minutes.
+[triggers]
+crons = ["*/2 * * * *"]
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "PASTE_YOUR_KV_ID_HERE"
+
+[vars]
+REGION_SLUG = "forever-us"
+REALM_NAME = "Normal"
+REALM_LABEL = "WoW Forever US Normal (PvE)"
+# Set to "2" to wait for two checks in a row before posting, which hides one-off blips.
+CONFIRM_CHECKS = "1"
+
+# The Discord webhook is a secret, set with:  npx wrangler secret put DISCORD_WEBHOOK_URL
