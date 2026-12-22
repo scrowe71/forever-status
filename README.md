@@ -42,6 +42,15 @@ git commit -m "Add KV namespace id"
 git push
 ```
 
+## Testing
+
+- Open https://wfserverstatus.crankyape.space/check to run a check right away instead of waiting for the schedule.
+- To make it post the "Now watching" message again, clear its memory, then open /check:
+
+```powershell
+npx wrangler kv key delete state --binding STATE --remote
+```
+
 ## Settings (wrangler.toml)
 
 - `REALM_NAME`: which ruleset to watch, matched to the feed's realm name (default `Normal`).

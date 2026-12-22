@@ -25,6 +25,12 @@ export default {
   // Visiting the Worker's address shows what Blizzard reports right now, so you can check the realm name.
   async fetch(request, env) {
     const url = new URL(request.url);
+    // /check runs the same check as the 2-minute schedule, right now. It only posts on a change
+    // (or the one-time "Now watching" message), so visiting it can't spam the channel.
+    if (url.pathname === "/check") {
+      await runCheck(env);
+      return json({ ran: true, state: await readState(env) });
+    }
     if (url.pathname !== "/") return new Response("Not found", { status: 404 });
     try {
       const realms = await getRealms(env);
